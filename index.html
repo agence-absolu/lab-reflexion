@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reflexion — Lab Absolu</title>
+    <meta name="description" content="Le logo LMWR en 3D bleu métal, révélé au scroll depuis le showreel de l’agence." />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <section class="Intro">
+        <p class="Intro-kicker">Lab Absolu</p>
+        <h1 class="Intro-title">Reflexion</h1>
+        <p class="Intro-text">
+          Le logo LMWR révélé dans son showreel, au fil du scroll. Une étude d’après la section
+          «&nbsp;logo reveal&nbsp;» du site Sony Walkman.
+        </p>
+        <p class="Intro-scroll" aria-hidden="true">Défiler</p>
+      </section>
+
+      <section class="LogoReveal" data-logo-reveal-root aria-labelledby="logo-reveal-title">
+        <div class="LogoReveal-track" data-logo-reveal="track">
+          <div class="LogoReveal-stage">
+            <h2 id="logo-reveal-title" class="LogoReveal-heading">
+              <span class="LogoReveal-heading-logo" data-logo-reveal="logo"></span>
+              <span class="LogoReveal-heading-baseline">Let’s Make Whatever Remarkable</span>
+            </h2>
+
+            <img class="LogoReveal-poster" data-logo-reveal="poster" src="/media/showreel-poster.jpg" alt="" />
+            <video
+              class="LogoReveal-video"
+              data-logo-reveal="video"
+              src="/media/showreel.mp4"
+              muted
+              loop
+              playsinline
+              preload="auto"
+              aria-hidden="true"
+            ></video>
+
+            <canvas class="LogoReveal-canvas" data-logo-reveal="canvas" aria-hidden="true"></canvas>
+            <div class="LogoReveal-glow" data-logo-reveal="glow" aria-hidden="true"></div>
+            <div class="LogoReveal-tint" data-logo-reveal="tint" aria-hidden="true"></div>
+            <div class="LogoReveal-vignette" aria-hidden="true"></div>
+            <div class="LogoReveal-fade" data-logo-reveal="fade" aria-hidden="true"></div>
+            <div class="LogoReveal-blur" data-logo-reveal="blur" aria-hidden="true"></div>
+            <div class="LogoReveal-masks" data-logo-reveal="masks" aria-hidden="true">
+              <div class="LogoReveal-mask LogoReveal-mask--blue" data-mask="blue"></div>
+              <div class="LogoReveal-mask LogoReveal-mask--sky" data-mask="sky"></div>
+              <div class="LogoReveal-mask LogoReveal-mask--cream" data-mask="cream"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="Outro">
+        <h2 class="Outro-title">Let’s Make Whatever Remarkable</h2>
+        <p class="Outro-text">
+          Une scène Three.js&nbsp;: le logo est extrudé depuis son SVG, posé sur le showreel
+          projeté comme une impression. La caméra part du fût du «&nbsp;L&nbsp;», où toute la
+          vidéo est concentrée, puis recule et tourne jusqu’à le dévoiler, avant qu’il ne vire au
+          bleu métal.
+        </p>
+        <p class="Outro-credits">
+          Mouvement inspiré de <a href="https://sonywalkman.aiziza.com/">sonywalkman.aiziza.com</a>
+          — images&nbsp;: showreel de <a href="https://lmwr.fr/">lmwr.fr</a>.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

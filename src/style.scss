@@ -1,0 +1,288 @@
+// Palette LMWR
+$color-blue: #2970f4;
+$color-sky: #9cc0ff;
+$color-cream: #f4f1ea;
+$color-ink: #0b1220;
+$color-night: #05070c;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: $color-night;
+  color: $color-cream;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.Intro {
+  align-content: center;
+  display: grid;
+  gap: 1.25rem;
+  min-height: 100svh;
+  padding: 6vw;
+  position: relative;
+
+  &-kicker {
+    color: $color-sky;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  &-title {
+    font-size: clamp(3.5rem, 13vw, 12rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.85;
+  }
+
+  &-text {
+    color: rgb(244 241 234 / 70%);
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    max-width: 34rem;
+  }
+
+  &-scroll {
+    bottom: 2rem;
+    color: rgb(244 241 234 / 50%);
+    font-size: 0.75rem;
+    left: 6vw;
+    letter-spacing: 0.2em;
+    position: absolute;
+    text-transform: uppercase;
+  }
+}
+
+.LogoReveal {
+  background: $color-night;
+  position: relative;
+  z-index: 1;
+
+  // Piste : sa hauteur fait la durée de l'animation. Sans scène (pas de JS,
+  // pas de WebGL, mouvement réduit), la section se réduit à un écran statique.
+  &-track {
+    position: relative;
+
+    &[data-scene='ready'] {
+      height: var(--track-length);
+    }
+  }
+
+  &-stage {
+    background: radial-gradient(82% 82% at 50% 50%, #1b2333 0%, $color-night 100%);
+    height: 100lvh;
+    overflow: hidden;
+    position: sticky;
+    top: 0;
+    width: 100%;
+  }
+
+  // Titre : visible tel quel en version statique, réservé aux lecteurs d'écran
+  // une fois la scène prête.
+  &-heading {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    inset: 0;
+    justify-content: center;
+    padding: 6vw;
+    position: absolute;
+    z-index: 2;
+
+    &-logo {
+      display: block;
+      filter: drop-shadow(0 0.5rem 2rem rgb(0 0 0 / 50%));
+      width: min(70vw, 52rem);
+
+      svg {
+        display: block;
+        height: auto;
+        width: 100%;
+      }
+    }
+
+    &-baseline {
+      font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    [data-scene='ready'] & {
+      clip-path: inset(50%);
+      height: 1px;
+      overflow: hidden;
+      padding: 0;
+      width: 1px;
+    }
+  }
+
+  &-poster {
+    filter: brightness(0.45);
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    position: absolute;
+    width: 100%;
+
+    [data-scene='ready'] & {
+      visibility: hidden;
+    }
+  }
+
+  // La vidéo ne s'affiche jamais : elle alimente la texture WebGL. Réduite à un
+  // point plutôt que masquée, pour que les navigateurs continuent de la décoder.
+  &-video {
+    height: 2px;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 2px;
+  }
+
+  &-canvas,
+  &-glow,
+  &-tint,
+  &-vignette,
+  &-fade,
+  &-blur,
+  &-masks {
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    visibility: hidden;
+
+    [data-scene='ready'] & {
+      visibility: visible;
+    }
+  }
+
+  &-canvas {
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+
+  // Halo froid qui dérive en haut à droite pendant la phase « impression ».
+  &-glow {
+    animation: logo-reveal-glow 13s ease-in-out infinite alternate;
+    background: radial-gradient(30vmax 30vmax at 72% 17%, rgb(77 141 255 / 35%), transparent 70%);
+    mix-blend-mode: screen;
+  }
+
+  // Bichromie bleue d'ouverture, qui se dissout dans les vraies couleurs.
+  &-tint {
+    background: $color-blue;
+    mix-blend-mode: color;
+  }
+
+  &-vignette {
+    background: radial-gradient(75% 85% at 50% 50%, transparent 25%, rgb(0 0 0 / 65%) 100%);
+  }
+
+  &-fade {
+    background: #000;
+  }
+
+  &-blur {
+    backdrop-filter: blur(var(--blur, 0));
+    background: color-mix(in oklab, #000 var(--dim, 0%), transparent);
+  }
+
+  // Rideaux de couleur vers la section suivante, qui descendent du haut.
+  &-masks {
+    overflow: hidden;
+
+    [data-scene='ready'] & {
+      visibility: hidden; // piloté par le JS dès le premier rideau
+    }
+  }
+
+  &-mask {
+    inset: 0;
+    position: absolute;
+    transform: translate3d(0, -100%, 0);
+
+    &--blue {
+      background: $color-blue;
+    }
+
+    &--sky {
+      background: $color-sky;
+    }
+
+    &--cream {
+      background: $color-cream;
+    }
+  }
+
+  &-track[data-covered] &-canvas {
+    visibility: hidden;
+  }
+}
+
+@keyframes logo-reveal-glow {
+  from {
+    transform: translate3d(-18%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(12%, 4%, 0);
+  }
+}
+
+.Outro {
+  align-content: center;
+  background: $color-cream;
+  color: $color-ink;
+  display: grid;
+  gap: 2rem;
+  min-height: 100svh;
+  padding: 8vw 6vw;
+  position: relative;
+  z-index: 1;
+
+  &-title {
+    color: $color-blue;
+    font-size: clamp(2.5rem, 8vw, 7.5rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.9;
+    max-width: 12ch;
+  }
+
+  &-text {
+    font-size: clamp(1rem, 1.6vw, 1.3rem);
+    max-width: 40rem;
+  }
+
+  &-credits {
+    color: rgb(11 18 32 / 55%);
+    font-size: 0.85rem;
+  }
+}
