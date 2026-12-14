@@ -44,7 +44,7 @@ export function createLogoScene(canvas, { svg, video, poster }) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.2;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.05, 100);
@@ -306,7 +306,7 @@ function logoMaterial({ side, uMap, uMacro, uFinish, uFlat }) {
  */
 function buildLogoGeometry(svg) {
   const { paths } = new SVGLoader().parse(svg);
-  const shapes = paths.flatMap((path) => SVGLoader.createShapes(path));
+  const shapes = paths.flatMap((path) => path.toShapes());
   const geometry = new THREE.ExtrudeGeometry(shapes, {
     depth: LOGO_DEPTH,
     bevelEnabled: true,
